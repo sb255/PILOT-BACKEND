@@ -1,6 +1,7 @@
 
 import pg from "pg";
 import dotenv from "dotenv";
+import logger from '../../logger.js';
 
 dotenv.config();
 
@@ -16,11 +17,11 @@ const pool = new Pool({
 
 // Connection events
 pool.on("connect", () => {
-    console.log("Connected to PostgreSQL!");
+    logger.info("Connected to PostgreSQL!");
 });
 
 pool.on("error", (err) => {
-    console.error("Unexpected PostgreSQL error:", err);
+    logger.error("Unexpected PostgreSQL error:", err);
 });
 
 export default pool;
