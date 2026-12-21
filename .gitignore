@@ -148,3 +148,28 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+logs/
+.env
+
+# Ignore all log files
+*.log
+
+# Ignore log directories
+logs/
+log/
+
+# Ignore rotated log files
+*.log.*
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+logs/
+*.log
