@@ -4,6 +4,8 @@ import cors from "cors";
 import morgan from 'morgan';
 import pool from "./config/db.js";
 import logger from '../logger.js';
+import { sessionMiddleware } from "./config/session.js";
+import authRoutes from "./routes/authRoutes.js";
 
 
 const app = express();
@@ -31,6 +33,9 @@ app.use(cors({
     origin: process.env.FRONTEND_URL || "http://localhost:5173"
 }));
 app.use(express.json());
+
+app.use(sessionMiddleware);
+app.use("/api/auth", authRoutes);
 
 app.get("/", (req, res) => {
     logger.info('Welcome to the home route of the backend');
